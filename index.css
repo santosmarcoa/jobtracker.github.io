@@ -1,0 +1,87 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface2: #f0efe9;
+  --border: rgba(0,0,0,0.08);
+  --border-md: rgba(0,0,0,0.14);
+  --text: #1a1917;
+  --text2: #6b6962;
+  --text3: #9e9b94;
+  --teal: #0f6e56;
+  --teal-bg: #e1f5ee;
+  --purple: #3c3489;
+  --purple-bg: #eeedfe;
+  --amber: #854f0b;
+  --amber-bg: #faeeda;
+  --red: #a32d2d;
+  --red-bg: #fcebeb;
+  --green: #27500a;
+  --green-bg: #eaf3de;
+  --blue: #185fa5;
+  --blue-bg: #e6f1fb;
+  --gray: #444441;
+  --gray-bg: #f1efe8;
+  --radius: 10px;
+  --radius-sm: 7px;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18181a;
+    --surface: #222224;
+    --surface2: #2a2a2c;
+    --border: rgba(255,255,255,0.08);
+    --border-md: rgba(255,255,255,0.14);
+    --text: #f0ede8;
+    --text2: #9e9b94;
+    --text3: #6b6962;
+    --teal-bg: #085041;
+    --purple-bg: #26215c;
+    --amber-bg: #412402;
+    --red-bg: #501313;
+    --green-bg: #173404;
+    --blue-bg: #042c53;
+    --gray-bg: #2c2c2a;
+  }
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, select, textarea {
+  font-family: var(--font);
+  font-size: 13px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-md);
+  background: var(--surface2);
+  color: var(--text);
+  width: 100%;
+  transition: border-color 0.15s;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--purple); }
+textarea { resize: vertical; }
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+button:active { transform: scale(0.98); }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 3px; }
